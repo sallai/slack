@@ -87,4 +87,8 @@ If a needed Slack capability is missing:
 
 When changing `scripts/slack-cli`, keep it dependency-free unless a dependency is clearly necessary and declared in the PEP 723 block.
 
-The CLI periodically checks (at most once every 24h, via a lightweight `git ls-remote` against its own submodule repo) whether a newer commit exists upstream, and prints a one-line notice to stderr if so — it never auto-updates. If you see that notice, or the user asks you to update this skill, pull the latest commit into `.claude/skills/slack` and bump the submodule pointer in the parent repo (see that repo's own submodule-sync instructions).
+## Weekly Git Updates
+
+Use the shared `agent-friendly-cli/scripts/skill_update.py` helper in the current skill root, `~/.codex/skills/`, or `~/.claude/skills/`. Before first use in a session, run `uv run <helper> check <skill-directory>`. The helper checks the tracked Git remote at most once every seven days, with a shared cache across clients.
+
+If `data.can_update` is true, tell the user a skill update is available and ask “Update now? Reply yes to update.” After the user explicitly confirms, run `uv run <helper> apply <skill-directory> --yes` and reload the skill. If the helper is unavailable or the user defers, use the installed version.
